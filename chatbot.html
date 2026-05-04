@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TravelMind — Your AI Guide</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="chat-page">
+
+    <div class="chat-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+            <div class="sidebar-top">
+                <div class="auth-brand">
+                    <span class="brand-mark">✈</span>
+                    <span class="brand-name">TravelMind</span>
+                </div>
+                <div class="user-badge">
+                    <div class="avatar">{{ username[0].upper() }}</div>
+                    <div>
+                        <div class="uname">{{ username }}</div>
+                        <div class="ustatus">Explorer ✦</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">DESTINATIONS</p>
+                <button class="dest-btn" onclick="quickSend('Tell me about Varanasi')">🛕 Varanasi</button>
+                <button class="dest-btn" onclick="quickSend('Tell me about Paris')">🗼 Paris</button>
+                <button class="dest-btn" onclick="quickSend('Tell me about Tokyo')">🌸 Tokyo</button>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">QUICK PLANS</p>
+                <button class="quick-btn" onclick="quickSend('Plan 2 days in Varanasi under 5000')">🛕 2D Varanasi ₹5K</button>
+                <button class="quick-btn" onclick="quickSend('Plan 3 days in Paris under $500')">🗼 3D Paris $500</button>
+                <button class="quick-btn" onclick="quickSend('Plan 4 days in Tokyo on a budget')">🌸 4D Tokyo Budget</button>
+            </div>
+
+            <div class="sidebar-section">
+                <p class="sidebar-label">EXPLORE</p>
+                <button class="quick-btn" onclick="quickSend('Best street food in Mumbai')">🍛 Mumbai Food</button>
+                <button class="quick-btn" onclick="quickSend('Luxury hotels in Dubai')">🏨 Dubai Hotels</button>
+                <button class="quick-btn" onclick="quickSend('Current weather in London')">🌤️ London Weather</button>
+            </div>
+
+            <div class="sidebar-bottom">
+                <button class="btn-clear" onclick="clearHistory()">🗑️ Clear Chat</button>
+                <a href="{{ url_for('logout') }}" class="btn-logout">Sign Out</a>
+            </div>
+        </aside>
+
+        <!-- MAIN CHAT -->
+        <main class="chat-main">
+            <div class="chat-header">
+                <div>
+                    <h2>Hey, {{ username }}! 👋</h2>
+                    <p>Ask me anything about your next trip</p>
+                </div>
+                <div class="header-chips">
+                    <span class="chip-sm">🟢 AI Online</span>
+                    {% if prefs and prefs.last_destination %}
+                    <span class="chip-sm">📍 Last: {{ prefs.last_destination|title }}</span>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="chat-messages" id="chatMessages">
+                {% if not history %}
+                <div class="welcome-msg">
+                    <div class="welcome-icon">🗺️</div>
+                    <h3>Plan your perfect trip!</h3>
+                    <p>Try: <em>"Plan 2 days in Manali under ₹5000"</em></p>
+                    <div class="welcome-chips">
+                        <button onclick="quickSend('Plan 2 days in Varanasi under 5000')">🛕 Varanasi Plan</button>
+                        <button onclick="quickSend('Best food in Tokyo')">🍣 Tokyo Food</button>
+                        <button onclick="quickSend('Top places in Paris')">🗼 Paris Places</button>
+                    </div>
+                </div>
+                {% else %}
+                {% for msg in history %}
+                <div class="msg-row {{ 'user-row' if msg.role == 'user' else 'bot-row' }}">
+                    {% if msg.role == 'bot' %}
+                    <div class="msg-avatar bot-av">✈</div>
+                    {% endif %}
+                    <div class="bubble {{ 'user-bubble' if msg.role == 'user' else 'bot-bubble' }}">
+                        {{ msg.message | markdown_nl | safe }}
+                    </div>
+                    {% if msg.role == 'user' %}
+                    <div class="msg-avatar user-av">{{ username[0].upper() }}</div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                {% endif %}
+            </div>
+
+            <!-- INPUT BAR -->
+            <div class="chat-input-wrap">
+                <div class="chat-input-bar">
+                    <textarea id="msgInput" placeholder="Ask anything... e.g. 'Plan 3 days in Paris under $500'" rows="1"
+                        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+                    <button class="send-btn" onclick="sendMessage()" id="sendBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.5">
+                            <line x1="22" y1="2" x2="11" y2="13"></line>
+                            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                        </svg>
+                    </button>
+                </div>
+                <p class="input-hint">Press <kbd>Enter</kbd> to send · <kbd>Shift+Enter</kbd> for new line</p>
+            </div>
+        </main>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

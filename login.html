@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login — TravelMind</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+<div class="auth-split">
+  <!-- LEFT PANEL -->
+  <div class="auth-left">
+    <div class="auth-brand">
+      <span class="brand-mark">✈</span>
+      <span class="brand-name">TravelMind</span>
+    </div>
+    <div class="auth-hero">
+      <h1>Your AI<br>Travel<br><em>Companion</em></h1>
+      <p>Plan epic trips to Manali, Jaipur & Goa with personalized itineraries, food guides, and smart budget tips.</p>
+    </div>
+    <div class="dest-chips">
+      <span class="chip">🏔️ Manali</span>
+      <span class="chip">🏰 Jaipur</span>
+      <span class="chip">🏖️ Goa</span>
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div class="auth-right">
+    <div class="auth-card">
+      <h2>Welcome back</h2>
+      <p class="auth-sub">Sign in to continue planning your adventures</p>
+
+      {% if error %}
+      <div class="alert alert-error">⚠️ {{ error }}</div>
+      {% endif %}
+
+      <form method="POST" class="auth-form">
+        <div class="field-group">
+          <label>Email address</label>
+          <input type="email" name="email" placeholder="you@example.com" required autocomplete="email">
+        </div>
+        <div class="field-group">
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••" required>
+        </div>
+        <button type="submit" class="btn-primary">Sign In →</button>
+      </form>
+
+      <p class="auth-switch">
+        New here? <a href="{{ url_for('signup') }}">Create an account</a>
+      </p>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
